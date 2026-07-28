@@ -1,0 +1,591 @@
+/* ==========================================================================
+   1. VARIÁVEIS, FONTES E RESET
+   ========================================================================== */
+:root {
+    /* Cores Principais (Base da Identidade) */
+    --bg-primary: #030a16;
+    --brand-blue: #0052cc;
+    --brand-light: #f1f5f9;
+    --white: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --accent-glow: #00f2fe;
+
+    --smooth-transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: auto;
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--text-main);
+    background-color: var(--white);
+    overflow-x: hidden;
+}
+
+h1,
+h2 {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700; /* Bold */
+}
+
+h3,
+h4,
+.nav-menu a,
+.btn {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600; /* Semibold */
+}
+
+p,
+li,
+address,
+span,
+text {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 400; /* Regular */
+}
+
+.container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Botões */
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--smooth-transition);
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--brand-blue);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--bg-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 102, 204, 0.2);
+}
+
+.btn-secondary {
+    background-color: var(--white);
+    color: var(--bg-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--brand-light);
+    transform: translateY(-3px);
+}
+
+/* Header */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: transparent;
+    z-index: 1000;
+    transition: var(--smooth-transition);
+    padding: 24px 0;
+}
+
+.main-header.scroll-active {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    padding: 16px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 45px;
+    display: block;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--white);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--smooth-transition);
+    position: relative;
+}
+
+.main-header.scroll-active .nav-menu a {
+    color: var(--text-main);
+}
+
+.nav-menu a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--brand-blue);
+    transition: var(--smooth-transition);
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+.nav-menu a:hover {
+    color: var(--brand-blue) !important;
+}
+
+/* Seções */
+section {
+    padding: 100px 0;
+}
+
+.hero {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("./assets/Images/banner-hero.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: var(--white);
+    text-align: center;
+    padding: 180px 0 180px 0;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.hero h2 {
+    font-size: 1.4rem;
+    font-weight: 300;
+    margin-bottom: 32px;
+    color: var(--brand-light);
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+    color: var(--white);
+}
+
+.about {
+    text-align: center;
+}
+
+.about p {
+    text-align: justify;
+    max-width: 800px;
+    margin: 0 auto;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.company {
+    background-color: var(--brand-light);
+}
+
+.company-grid {
+    display: grid;
+    grid-template-rows: repeat(auto-fit, minmax(1fr, 300px));
+    gap: 40px;
+    margin: 30px;
+}
+
+.company-text h3 {
+    font-size: 1.3rem;
+    color: var(--bg-primary);
+}
+
+.company-text p {
+    text-align: justify;
+    color: var(--text-muted);
+}
+
+/* Problemas */
+.problems {
+    background-color: var(--white);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.card {
+    background-color: var(--white);
+    padding: 40px 30px;
+    border-radius: 16px;
+    border-top: 4px solid var(--brand-blue);
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.05),
+        0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    transition: var(--smooth-transition);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 20px 25px -5px rgba(0, 0, 0, 0.05),
+        0 10px 10px -5px rgba(0, 0, 0, 0.02);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--text-muted);
+}
+
+/* Antes e Depois / Soluções */
+.solution {
+    text-align: center;
+    background-color: #f8fafc;
+}
+
+.comparison-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.comparison-box {
+    padding: 40px;
+    border-radius: 12px;
+    text-align: left;
+    background-color: var(--white);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.comparison-box h3 {
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.comparison-box.before {
+    border-top: 4px solid #a0aec0;
+}
+.comparison-box.after {
+    border-top: 4px solid var(--brand-blue);
+}
+
+.comparison-box ul {
+    list-style-position: inside;
+    color: var(--text-muted);
+}
+
+.comparison-box li {
+    margin-bottom: 12px;
+}
+
+/* Aplicativo */
+.application {
+    background-color: var(--white);
+}
+
+.app-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 50px;
+    align-items: center;
+}
+
+.app-badges {
+    display: flex;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.app-mockup {
+    display: flex;
+    justify-content: center;
+}
+
+.mockup-screen {
+    width: 280px;
+    height: 500px;
+    background-color: var(--bg-primary);
+    border: 12px solid #334155;
+    border-radius: 36px;
+    color: var(--white);
+    padding: 40px 20px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   CARROSSEL DO MOCKUP (Novo)
+   ========================================================================== */
+.mockup-screen {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* Sem padding: a imagem do print ocupa 100% da área da tela do mockup */
+    padding: 0;
+}
+
+.carousel-track {
+    display: flex;
+    width: 100%; /* Mantido para o cálculo do JS ser direto */
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform; /* Otimização de performance para a GPU */
+}
+
+.carousel-slide {
+    position: relative; /* Base para o overlay de texto (.slide-info) */
+    width: 100%;
+    height: 100%;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Overlay de texto encostado embaixo */
+    align-items: center;
+    text-align: center;
+    padding: 0; /* Sem padding: imagem preenche 100% do slide */
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Customização das bolinhas indicadoras */
+.carousel-indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.carousel-indicators .dot {
+    width: 8px;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    transition: var(--smooth-transition);
+    cursor: pointer;
+}
+
+.carousel-indicators .dot.active {
+    background-color: var(--white);
+    width: 18px; /* Efeito de pílula na bolinha ativa */
+    border-radius: 4px;
+}
+
+.app-screen-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* Preenche 100% da largura do mockup */
+    height: 100%; /* Preenche 100% da altura do mockup */
+    max-width: none;
+    max-height: none;
+    object-fit: cover; /* Cobre a tela inteira mantendo a proporção, sem distorcer */
+    border-radius: 0; /* O arredondamento já vem do .mockup-screen (overflow: hidden) */
+    margin-top: 0;
+    box-shadow: none;
+    z-index: 1;
+}
+
+.slide-info {
+    position: relative;
+    z-index: 2; /* Fica por cima da imagem */
+    width: 100%;
+    padding: 30px 20px 24px;
+    background: linear-gradient(
+        to top,
+        rgba(3, 10, 22, 0.9) 0%,
+        rgba(3, 10, 22, 0.55) 55%,
+        rgba(3, 10, 22, 0) 100%
+    );
+    box-sizing: border-box;
+}
+
+.slide-info h3 {
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: 5px;
+}
+
+.slide-info p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+/* CTA */
+.cta {
+    background: linear-gradient(135deg, var(--brand-blue) 0%, var(--bg-primary) 100%);
+    color: var(--white);
+    text-align: center;
+}
+
+.cta p {
+    margin: 20px 0 30px;
+}
+
+.cta .btn-secondary {
+    /* Desacelerando o tempo e usando propriedades explícitas para evitar o pulo rápido */
+    transition:
+        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta .btn-secondary:hover {
+    transform: translateY(-5px); /* Movimento sutil para cima */
+    background-color: var(--white);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25); /* Sombra suave simulando elevação */
+}
+
+/* Rodapé */
+.main-footer {
+    background-color: #071120;
+    color: var(--white);
+    padding: 60px 0 30px;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-brand h3 {
+    letter-spacing: 1px;
+}
+
+.footer-brand p {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.footer-logos {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-logos img {
+    height: 40px;
+    object-fit: contain;
+    opacity: 0.8;
+}
+
+.footer-divider {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 30px 0;
+}
+
+.footer-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.footer-links {
+    display: flex;
+    padding: 10px;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: var(--smooth-transition);
+}
+
+.footer-links a:hover {
+    color: var(--brand-blue);
+}
+
+/* Voltar ao Topo */
+.btn-back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: var(--brand-blue);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: var(--smooth-transition);
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+}
+
+.btn-back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+    .footer-grid,
+    .footer-meta {
+        flex-direction: column;
+        text-align: center;
+    }
+    .header-content {
+        flex-direction: column;
+        gap: 16px;
+    }
+    .nav-menu {
+        gap: 20px;
+    }
+}
